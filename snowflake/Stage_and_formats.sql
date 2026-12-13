@@ -1,0 +1,27 @@
+USE ROLE ACCOUNTADMIN;
+USE DATABASE ZOMATO;
+USE SCHEMA RAW;
+
+-- File formatting
+CREATE FILE FORMAT IF NOT EXISTS ZOMATO.RAW.CSV_FMT
+    TYPE = 'CSV'
+    COMPRESSION = 'AUTO'
+    FIELD_DELIMITER = ','
+    FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+    SKIP_HEADER = 1
+    EMPTY_FIELD_AS_NULL = TRUE
+    NULL_IF = (' ', '\\N', 'NULL')
+    TRIM_SPACE = FALSE
+    ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE;
+
+-- Staging & File Access
+CREATE OR REPLACE STAGE ZOMATO.RAW.ZOMATO_RAW_STAGE
+    URL = 's3://e-commerce-bronze-data-ingestion-shubham/raw/'
+    CREDENTIALS = (
+        AWS_KEY_ID = 'your api key'
+        AWS_SECRET_KEY = 'your aws_secret_key'
+    )
+    FILE_FORMAT = ZOMATO.RAW.CSV_FMT;
+
+-- List all files
+LIST @ZOMATO.RAW.ZOMATO_RAW_STAGE;
