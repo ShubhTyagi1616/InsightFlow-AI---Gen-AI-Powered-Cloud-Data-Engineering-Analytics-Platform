@@ -1,0 +1,16 @@
+# Data Engineering
+dbt-core==1.13.0b1
+dbt-snowflake==1.12.5
+snowflake-connector-python==5.2.0
+
+# Data Processing
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+
+# AI and LLM
+openai==3.66.0
+python-dotenv==1.2.4
+
+# Dashboard
+streamlit==1.68.0

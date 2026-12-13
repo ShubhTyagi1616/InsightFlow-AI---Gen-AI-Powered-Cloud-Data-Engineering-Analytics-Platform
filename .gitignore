@@ -1,0 +1,37 @@
+# credits
+credits
+
+# dbt packages
+dbt_packages/
+
+# ai folder file
+ai/.env
+ai/gemini_review_embeddings.parquet
+
+#airflow files
+airflow/dags/__pycache__/
+airflow/logs/
+airflow/.env
+
+#data file
+data/
+
+#logs file
+logs/
+
+# zomato file logs
+zomato/logs
+
+# target file
+zomato/target/
+zomato/dbt_packages/
+zomato/logs/
+zomato/.user.yml
+target
+
+#user file
+.user.yml
+
+#profiles file
+profiles.yml
+zomato/profiles.yml
