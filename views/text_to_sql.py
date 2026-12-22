@@ -1,5 +1,6 @@
 
 import time
+import logging
 
 import streamlit as st
 import pandas as pd
@@ -250,20 +251,16 @@ if submitted:
             st.session_state.sql_result = result
 
         except ValueError:
-
+            logging.exception("Text-to-SQL response or validation failed")
             st.error(
-                "The generated query could not pass "
-                "SQL validation. Try a simpler "
-                "business question."
+                "The generated response was invalid or failed SQL validation. "
+                "Try a simpler business question."
             )
 
-        except Exception:
-
-            st.error(
-                "The query could not be completed. "
-                "Please check API availability "
-                "or try again later."
-            )
+        except Exception as error:
+            # Detailed trace is visible only to the application owner in Cloud logs.
+            logging.exception("Text-to-SQL request failed")
+            st.error(get_ai_error_message(error))
 
 
 # ----------------------------------------

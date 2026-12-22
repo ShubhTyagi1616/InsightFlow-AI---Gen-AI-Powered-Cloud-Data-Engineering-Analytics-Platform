@@ -130,7 +130,7 @@ tab1, tab2, tab3 = st.tabs([
 with tab1:
 
     show_preview(
-        "executive_overview",
+        "Executive_overview",
         "Executive Business Overview",
         (
             "A consolidated view of revenue, orders, "

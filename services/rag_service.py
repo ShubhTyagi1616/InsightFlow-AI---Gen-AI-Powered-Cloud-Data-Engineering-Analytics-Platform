@@ -31,14 +31,23 @@ INDEX_DIR = ROOT / "ai" / "rag_index"
 load_dotenv(ROOT / "ai" / ".env")
 load_dotenv(ROOT / ".env")
 
-EMBEDDING_MODEL = os.getenv(
-    "GEMINI_EMBEDDING_MODEL",
-    "gemini-embedding-001"
-)
+def app_setting(name, default=""):
+    """Read local environment or Streamlit Cloud secrets without exposing values."""
+    value = os.getenv(name)
+    if value is not None and str(value).strip():
+        return str(value).strip()
+    try:
+        value = st.secrets.get(name, default)
+    except Exception:
+        return default
+    return str(value).strip() if value is not None else default
 
-CHAT_MODEL = os.getenv(
-    "GEMINI_CHAT_MODEL",
-    "gemini-2.5-flash"
+
+EMBEDDING_MODEL = app_setting(
+    "GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"
+)
+CHAT_MODEL = app_setting(
+    "GEMINI_CHAT_MODEL", "gemini-2.5-flash"
 )
 
 
@@ -58,10 +67,9 @@ def get_ai_usage_state():
 
 def reserve_ai_request():
 
-    enabled = os.getenv(
-        "PUBLIC_AI_ENABLED",
-        "true"
-    ).strip().lower()
+    enabled = app_setting(
+        "PUBLIC_AI_ENABLED", "true"
+    ).lower()
 
     if enabled not in {"true", "1", "yes"}:
 
@@ -70,11 +78,11 @@ def reserve_ai_request():
         )
 
     minute_limit = int(
-        os.getenv("AI_REQUESTS_PER_MINUTE", "10")
+        app_setting("AI_REQUESTS_PER_MINUTE", "10")
     )
 
     daily_limit = int(
-        os.getenv("AI_REQUESTS_PER_DAY", "100")
+        app_setting("AI_REQUESTS_PER_DAY", "100")
     )
 
     state = get_ai_usage_state()
@@ -120,30 +128,9 @@ def reserve_ai_request():
 
 
 def get_client():
-
-    api_key = os.getenv(
-        "GEMINI_API_KEY", ""
-    ).strip()
-
-    # Streamlit Cloud secrets fallback
+    api_key = app_setting("GEMINI_API_KEY", "")
     if not api_key:
-
-        try:
-
-            import streamlit as st
-
-            api_key = str(
-                st.secrets.get("GEMINI_API_KEY", "")
-            ).strip()
-
-        except Exception:
-            api_key = ""
-
-    if not api_key:
-
-        raise RuntimeError(
-            "Gemini API key is not configured."
-        )
+        raise RuntimeError("Gemini API key is not configured.")
 
     return OpenAI(
         api_key=api_key,
@@ -159,6 +146,19 @@ def get_client():
 
 
 def get_ai_error_message(error):
+    if isinstance(error, RuntimeError) and str(error) == (
+        "Gemini API key is not configured."
+    ):
+        return "Gemini API key is missing in Streamlit app secrets."
+
+    if isinstance(error, RuntimeError) and str(error) == (
+        "The prepared knowledge index is unavailable or out of date."
+    ):
+        return (
+            "The published RAG cache is unavailable or does not match "
+            "the current data and embedding model."
+        )
+
     if isinstance(error, AIUsageLimitError):
         return str(error)
 
@@ -586,15 +586,6 @@ def embed_texts(texts):
 # ----------------------------------------
 
 def load_or_build_index():
-    if os.getenv(
-    "ALLOW_RAG_INDEX_REBUILD",
-    "true"
-    ).strip().lower() not in {"true", "1", "yes"}:
-
-        raise RuntimeError(
-        "The prepared knowledge index is unavailable."
-        )
-
     documents = build_documents()
 
     if not documents:
@@ -639,6 +630,14 @@ def load_or_build_index():
 
         except (OSError, ValueError, KeyError):
             pass
+
+    # Only block index generation when a valid published cache cannot be reused.
+    if app_setting("ALLOW_RAG_INDEX_REBUILD", "true").lower() not in {
+        "true", "1", "yes"
+    }:
+        raise RuntimeError(
+            "The prepared knowledge index is unavailable or out of date."
+        )
 
     texts = [
         f"{doc['title']}\n{doc['content']}"

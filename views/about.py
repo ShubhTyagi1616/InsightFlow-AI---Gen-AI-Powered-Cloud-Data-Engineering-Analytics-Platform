@@ -267,14 +267,14 @@ st.subheader("Developed By")
 
 with st.container(border=True):
 
-    st.markdown("### Vansh Tyagi")
+    st.markdown("### Shubham Tyagi")
 
     st.caption(
-        "B.Tech Information Technology | 2023–2027"
+        "BCA (Specialized in Data Science) | 2021–2024"
     )
 
     st.write(
-        "Interested in software engineering, "
+        "Interested in data engineering, "
         "data engineering and applied generative AI."
     )
 
