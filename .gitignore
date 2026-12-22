@@ -124,5 +124,8 @@ __pycache__/
 !/powerbi/previews/
 !/powerbi/previews/*.png
 
+# Private Power BI PDF exports
+/powerbi/previews/*.pdf
+
 !/powerbi/themes/
 !/powerbi/themes/*.json
