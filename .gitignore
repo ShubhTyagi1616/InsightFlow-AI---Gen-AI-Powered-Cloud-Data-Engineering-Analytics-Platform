@@ -35,3 +35,94 @@ target
 #profiles file
 profiles.yml
 zomato/profiles.yml
+
+#powerbi
+*.pbix
+*.pbit
+powerbi/reports/
+
+# Showcase datasets pending privacy review
+powerbi/showcase/data/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# DuckDB local analytical datasets and databases
+duckdb/data/
+*.duckdb
+*.duckdb.wal
+
+# Local NLP enrichment environment
+.venv-nlp/
+
+
+# Local NLP benchmark datasets and generated results
+ai/nlp/benchmark/data/
+ai/nlp/benchmark/results/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Generated NLP benchmark reports
+ai/nlp/benchmark/reports/
+
+# Bulk NLP cache and private prediction outputs
+ai/nlp/bulk/output/
+
+# RAG generated index
+ai/rag_index/
+
+# API credentials
+.env
+ai/.env
+.streamlit/secrets.toml
+
+
+# ========================================
+# InsightFlow AI deployment protection
+# ========================================
+
+.env
+.env.*
+**/.env
+**/.env.*
+
+.streamlit/secrets.toml
+
+.venv/
+.venv-*/
+venv/
+
+__pycache__/
+*.pyc
+
+/data/
+/duckdb/data/
+/ai/nlp/bulk/output/
+
+/powerbi/reports/
+/powerbi/showcase/
+
+*.pbix
+*.pbit
+*.duckdb
+*.duckdb.wal
+
+/ai/rag_index/*
+
+# Explicitly approved deployment artifacts
+!/duckdb/
+!/duckdb/insightflow.duckdb
+
+!/ai/rag_index/
+!/ai/rag_index/embeddings.npy
+!/ai/rag_index/metadata.json
+
+!/powerbi/previews/
+!/powerbi/previews/*.png
+
+!/powerbi/themes/
+!/powerbi/themes/*.json
