@@ -9,7 +9,23 @@
 
 [Architecture](#system-architecture) · [Business problems](#real-world-problems) · [Engineering decisions](#technology-decisions) · [Challenges](#engineering-challenges) · [Run locally](#run-locally)
 
-**Deployment status:** Local application implemented; Streamlit Community Cloud deployment pending.
+**Deployment status:** Local application implemented; Streamlit Community Cloud deployment completed.
+
+## 🚀 Live Application
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_InsightFlow_AI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://insightflow-gen-ai.streamlit.app/)
+
+**Live URL:** https://insightflow-gen-ai.streamlit.app/
+
+Explore the publicly deployed analytics platform
+featuring interactive business dashboards, Power BI
+report previews, AI-powered review intelligence,
+a RAG-based business assistant, and natural
+language to SQL analytics.
+
+No installation or login is required. The application
+may take a few moments to wake up after inactivity.
+Generative AI features are subject to API usage limits.
 
 </div>
 
